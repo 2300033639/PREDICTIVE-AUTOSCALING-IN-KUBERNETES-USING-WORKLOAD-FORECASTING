@@ -1,0 +1,34 @@
+{
+  "timestamp": "2026-11-26T13:44:56.290932Z",
+  "mode": "demo",
+  "slo_target_ms": 200.0,
+  "hpa": {
+    "total_requests": 4440,
+    "avg_latency_ms": 161.1,
+    "p95_latency_ms": 379.02,
+    "max_latency_ms": 479.66,
+    "slo_violations_count": 1864,
+    "slo_violations_pct": 41.98,
+    "scaling_delay_sec": 40.0,
+    "min_replicas": 1,
+    "max_replicas": 4,
+    "scaling_actions": 3,
+    "avg_cpu_millicores": 475.8,
+    "peak_cpu_millicores": 953.0
+  },
+  "predictive": {
+    "total_requests": 4440,
+    "avg_latency_ms": 62.44,
+    "p95_latency_ms": 204.51,
+    "max_latency_ms": 294.73,
+    "slo_violations_count": 249,
+    "slo_violations_pct": 5.61,
+    "scaling_delay_sec": 10.0,
+    "min_replicas": 1,
+    "max_replicas": 5,
+    "scaling_actions": 3,
+    "avg_cpu_millicores": 539.0,
+    "peak_cpu_millicores": 968.0
+  },
+  "forecast_mae_rps": 2.825
+}

@@ -1,0 +1,27 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Node / Frontend
+frontend/node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Runtime logs & generated local outputs
+/loadtest_requests.csv
+/controller_decisions.csv
+*.log
+
+# Raw oversized dataset traces (processed CSVs and plots are tracked)
+dataset/clarknet_access_log_Sep4.txt
+dataset/clarknet_access_log_Sep4.gz
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

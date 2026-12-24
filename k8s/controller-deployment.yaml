@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloud03-controller
+  labels:
+    app: cloud03-controller
+    project: predictive-autoscaling
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloud03-controller
+  template:
+    metadata:
+      labels:
+        app: cloud03-controller
+    spec:
+      serviceAccountName: cloud03-controller-sa
+      containers:
+      - name: controller
+        image: cloud03-controller:latest
+        imagePullPolicy: Never
+        env:
+        - name: DEPLOYMENT_NAME
+          value: "cloud03-app"
+        - name: NAMESPACE
+          value: "default"
+        - name: INTERVAL_SEC
+          value: "10"
+        - name: WINDOW_SIZE
+          value: "10"
+        - name: FORECAST_MODEL
+          value: "elasticnet"   # Set to 'elasticnet' or 'arima'
+        - name: TARGET_RPS_PER_POD
+          value: "20.0"
+        - name: SAFETY_BUFFER
+          value: "1"
+        - name: MIN_REPLICAS
+          value: "1"
+        - name: MAX_REPLICAS
+          value: "6"
+        - name: COOLDOWN_DOWN_STEPS
+          value: "3"
+        - name: METRICS_SOURCE
+          value: "auto"        # 'auto', 'prometheus', or 'app'
+        - name: PROMETHEUS_URL
+          value: "http://prometheus:9090"
+        - name: APP_URL
+          value: "http://cloud03-app:8000"
+        - name: LOG_CSV_PATH
+          value: "/logs/controller_decisions.csv"
+        - name: DRY_RUN
+          value: "false"
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi
+        volumeMounts:
+        - name: controller-logs
+          mountPath: /logs
+      volumes:
+      - name: controller-logs
+        emptyDir: {}

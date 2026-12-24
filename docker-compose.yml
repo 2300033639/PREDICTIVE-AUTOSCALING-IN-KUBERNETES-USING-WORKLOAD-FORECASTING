@@ -1,0 +1,59 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cloud03-app
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - SLO_MS=200.0
+    restart: unless-stopped
+
+  controller:
+    build:
+      context: .
+      dockerfile: Dockerfile.controller
+    container_name: cloud03-controller
+    depends_on:
+      - app
+      - prometheus
+    environment:
+      - PYTHONUNBUFFERED=1
+      - APP_URL=http://app:8000
+      - PROMETHEUS_URL=http://prometheus:9090
+      - METRICS_SOURCE=auto
+      - FORECAST_MODEL=elasticnet
+      - INTERVAL_SEC=10
+      - TARGET_RPS_PER_POD=20.0
+      - SAFETY_BUFFER=1
+      - MIN_REPLICAS=1
+      - MAX_REPLICAS=6
+      - COOLDOWN_DOWN_STEPS=3
+      - DRY_RUN=true
+    volumes:
+      - ./controller_decisions.csv:/app/controller_decisions.csv
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: cloud03-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - app
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v2.51.0
+    container_name: cloud03-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - app
+    restart: unless-stopped
